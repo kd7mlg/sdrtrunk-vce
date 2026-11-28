@@ -32,7 +32,6 @@ import io.github.dsheirer.record.wave.IRecordingStatusListener;
 import io.github.dsheirer.record.wave.NativeBufferWaveRecorder;
 import io.github.dsheirer.source.config.SourceConfigRemote;
 import io.github.dsheirer.source.config.SourceConfigTuner;
-import io.github.dsheirer.source.config.SourceConfigTunerMultipleFrequency;
 import io.github.dsheirer.util.StringUtils;
 import io.github.dsheirer.util.TimeStamp;
 import java.io.File;
@@ -78,7 +77,7 @@ public class RecorderFactory
             {
                 continue;
             }
-            long frequency = getFrequency(channel);
+            long frequency = channel.getPrimaryFrequency();
 
             switch(recorderType)
             {
@@ -174,24 +173,6 @@ public class RecorderFactory
      * @param channel with a source configuration
      * @return frequency
      */
-    private static long getFrequency(Channel channel)
-    {
-        if(channel.getSourceConfiguration() instanceof SourceConfigTuner)
-        {
-            return ((SourceConfigTuner)channel.getSourceConfiguration()).getFrequency();
-        }
-        else if(channel.getSourceConfiguration() instanceof SourceConfigTunerMultipleFrequency)
-        {
-            return ((SourceConfigTunerMultipleFrequency)channel.getSourceConfiguration()).getFrequencies().get(0);
-        }
-        else if(channel.getSourceConfiguration() instanceof SourceConfigRemote remote)
-        {
-            return remote.getFrequency();
-        }
-
-        return 0;
-    }
-
     /**
      * Base path to recordings folder
      */

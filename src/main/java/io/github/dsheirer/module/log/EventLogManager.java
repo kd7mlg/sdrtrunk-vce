@@ -24,7 +24,6 @@ import io.github.dsheirer.controller.channel.Channel;
 import io.github.dsheirer.module.Module;
 import io.github.dsheirer.module.log.config.EventLogConfiguration;
 import io.github.dsheirer.preference.UserPreferences;
-import io.github.dsheirer.source.config.SourceConfigTuner;
 import io.github.dsheirer.util.StringUtils;
 
 import java.nio.file.Path;
@@ -55,12 +54,8 @@ public class EventLogManager
     {
         EventLogConfiguration config = channel.getEventLogConfiguration();
         String prefix = StringUtils.replaceIllegalCharacters(channel.getName());
-        long frequency = 0;
-
-        if(channel.getSourceConfiguration() instanceof SourceConfigTuner)
-        {
-            frequency = ((SourceConfigTuner)channel.getSourceConfiguration()).getFrequency();
-        }
+        //Same frequency the recorders use, so a channel's logs and recordings are labelled alike
+        long frequency = channel.getPrimaryFrequency();
 
         List<Module> loggers = new ArrayList<>();
 

@@ -303,6 +303,19 @@ public class Channel extends Configuration
         };
     }
 
+    /**
+     * Frequency used to label this channel's event log and recording files: the saved frequency, or the first
+     * usable frequency of a saved frequency list (control channel lists, and traffic channels built from a site's
+     * frequency envelope).  Returns 0 when the source has no saved frequency.
+     */
+    @JsonIgnore
+    @Transient
+    public long getPrimaryFrequency()
+    {
+        return getFrequencyList().stream().filter(frequency -> frequency != null && frequency > 0).findFirst()
+            .orElse(0L);
+    }
+
     @JsonIgnore
     public ChannelType getChannelType()
     {
